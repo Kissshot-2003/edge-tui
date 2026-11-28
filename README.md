@@ -1,4 +1,9 @@
-# edge-tui
+﻿# edge-tui
+
+> **v2 分支**：`v2/` 是并行重写的**无浏览器**路线（HTTP + 语义重排，
+> 70MB / 0.8s 读完一个页面，不启动 Edge）。实测对比与架构见
+> [`v2/README.md`](v2/README.md)；接手开发先读 [`v2/HANDOVER.md`](v2/HANDOVER.md)。
+> 本文件描述的是 v1（CDP + headless Edge）。
 
 Edge 内核驱动的终端浏览器。用 CDP 控制 headless Edge，**把 DOM 里的文字提取出来，
 用终端原生字符排版**；图片降级成低分辨率字符画占位，**二维码则按模块矩阵

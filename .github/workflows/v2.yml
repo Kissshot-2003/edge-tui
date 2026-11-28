@@ -1,0 +1,36 @@
+name: v2
+
+on:
+  push:
+    paths:
+      - "v2/**"
+      - ".github/workflows/v2.yml"
+  pull_request:
+    paths:
+      - "v2/**"
+      - ".github/workflows/v2.yml"
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      # 明确指向不存在的路径：让 Edge 相关套件（test-browser / test-upgrade）
+      # 走「自动跳过」分支，CI 结果才稳定。
+      EDGE_TUI_EDGE_PATH: /nonexistent/edge
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 全量测试（离线，自带本地 HTTP 服务）
+        run: node v2/tests/run-all.mjs
+
+      - name: CLI 冒烟（dump 一个本地页面，检查行数与内存）
+        run: node v2/tests/ci-smoke.mjs

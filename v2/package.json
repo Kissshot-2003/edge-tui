@@ -1,0 +1,24 @@
+{
+  "name": "edge-tui-v2",
+  "version": "2.0.0-alpha.8",
+  "description": "无浏览器终端浏览器：HTTP + 语义重排，不启动 Chromium（Edge 仅作可选升级后端）",
+  "type": "module",
+  "main": "run.mjs",
+  "bin": {
+    "edge-tui-v2": "run.mjs"
+  },
+  "files": ["run.mjs", "src/", "README.md", "HANDOVER.md"],
+  "scripts": {
+    "start": "node run.mjs",
+    "dump": "node run.mjs --dump",
+    "test": "node tests/run-all.mjs",
+    "bench": "node tests/live-bench.mjs",
+    "mem": "node --expose-gc tests/mem-profile.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "keywords": ["tui", "terminal", "browser", "text-browser", "w3m", "lynx", "html", "ansi"],
+  "license": "MIT"
+}
